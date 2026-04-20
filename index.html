@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dragon Ball Code Enigma</title>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <h1>Dragon Ball Code Enigma</h1>
+
+    <div id="difficulty-screen">
+        <h2>Elige tu Nivel de Poder</h2>
+        <div class="difficulty-options">
+            <div class="diff-card" data-level="easy">
+                <h3>Humano 🥋</h3>
+                <p>4 Huecos | 5 Personajes</p>
+                <p>10 Rondas</p>
+            </div>
+            <div class="diff-card" data-level="medium">
+                <h3>Saiyan 🔥</h3>
+                <p>4 Huecos | 7 Personajes</p>
+                <p>12 Rondas</p>
+            </div>
+            <div class="diff-card" data-level="hard">
+                <h3>Dios ⚡</h3>
+                <p>5 Huecos | 8 Personajes</p>
+                <p>15 Rondas</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="setup-screen" style="display: none;">
+        <h2 id="setup-title">Recluta tu Equipo</h2>
+        <div class="setup-layout">
+            <div id="character-pool" class="pool-container">
+                <h3>Guerreros Disponibles</h3>
+                <div id="pool-grid"></div>
+            </div>
+
+            <div class="selection-area">
+                <h3>Tu Selección (<span id="team-counter">0</span>/<span id="team-max">5</span>)</h3>
+                <div id="team-slots"></div>
+                
+                <div class="setup-controls">
+                    <button id="random-team-btn">Aleatorio 🎲</button>
+                    <button id="reset-setup-btn">Limpiar</button>
+                </div>
+                <button id="start-game-btn" disabled>COMENZAR MISIÓN</button>
+                <button id="back-difficulty-btn" class="secondary-btn">Cambiar Dificultad</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-screen" style="display: none;">
+        <div id="game-info-bar">
+            <span id="game-difficulty-display"></span>
+            <button id="quit-game-btn">Rendirse</button>
+        </div>
+
+        <div id="game-board"></div>
+
+        <div id="image-choices"></div>
+
+        <div id="controls">
+            <button id="send-button">Lanzar Ataque</button>
+            <button id="whis-help-btn" class="whis-button">Ayuda de Whis 😇</button>
+            <button id="play-again-btn" style="display: none; background-color: #2196F3;">Nueva Misión</button>
+            <div id="game-status"></div>
+        </div>
+    </div>
+
+    <div id="end-game-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <img id="modal-image" src="" alt="Resultado">
+            <p id="modal-message"></p>
+            <div class="modal-buttons">
+                <button id="modal-view-board-btn">Ver Tablero</button>
+                <button id="modal-ok-btn">Nueva Partida</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="whis-modal" class="modal" style="display: none; z-index: 2000;">
+        <div class="modal-content whis-modal-content">
+            <h2>La Sabiduría del Ángel</h2>
+            <div class="whis-layout">
+                <img src="img/whishelp.png" alt="Whis" class="whis-explanation-img">
+                <div id="whis-explanation-text"></div>
+            </div>
+            <div class="modal-buttons">
+                <button id="whis-accept-btn">Hacer caso a Whis</button>
+                <button id="whis-cancel-btn">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
